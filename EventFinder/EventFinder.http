@@ -1,0 +1,6 @@
+@EventFinder_HostAddress = http://localhost:5137
+
+GET {{EventFinder_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
