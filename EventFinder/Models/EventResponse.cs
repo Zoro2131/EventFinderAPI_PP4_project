@@ -1,13 +1,14 @@
 ﻿
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace EventFinder.Models
 {
     public class EventResponse
     {
         public Pagination Pagination { get; set; }
-        public List<Event> Events { get; set; }
+        public List<EventRead> Events { get; set; }
     }
 
     public class Pagination
@@ -20,7 +21,8 @@ namespace EventFinder.Models
         public bool Has_More_Items { get; set; }
     }
 
-    public class Event
+    // For reading events
+    public class EventRead
     {
         public string Id { get; set; }
         public EventText Name { get; set; }
