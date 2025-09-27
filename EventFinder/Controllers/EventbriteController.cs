@@ -12,32 +12,7 @@ namespace EventFinder.Controllers
     [Route("[controller]")]
     public class EventbriteController : ControllerBase
     {
-
-
-        //[HttpGet("events/test")]
-        //public async Task<ActionResult<EventResponse>> Test()
-        //{
-        //    EventResponse events = new EventResponse();
-        //    var client = new RestClient("https://www.eventbriteapi.com/v3/events/search/");
-        //    var request = new RestRequest("", Method.Get);
-        //    request.AddParameter("location.address", "Tuscaloosa");
-        //    request.AddParameter("location.within", "100mi");
-        //    request.AddParameter("expand", "venue");
-        //    request.AddHeader("Authorization", "Bearer IJUQPLEQVD2WC5GR6J");
-        //    var response = client.Execute(request);
-        //    if (response.IsSuccessful)
-        //    {
-        //        events = Newtonsoft.Json.JsonConvert.DeserializeObject<EventResponse>(response.Content);
-
-        //        //return response.Content ?? events;
-        //    }
-        //    else
-        //    {
-        //        Console.WriteLine($"Error: {response.StatusCode} - {response.ErrorMessage}");
-        //    }
-        //    return events;
-
-        //}
+    
 
         private readonly string _token = "SXWTVZ6D3B6FCUBLBEMP";
         private readonly string _orgId = "2915903592071"; //my organization ID
@@ -59,6 +34,7 @@ namespace EventFinder.Controllers
 
             return StatusCode((int)response.StatusCode, response.ErrorMessage ?? response.Content);
         }
+
 
         // ✅ POST (create event)
         [HttpPost("events/create")]
@@ -162,7 +138,7 @@ namespace EventFinder.Controllers
         public async Task<ActionResult> DeleteEvent(string eventId)
         {
             var client = new RestClient($"https://www.eventbriteapi.com/v3/events/{eventId}/cancel/");
-            var request = new RestRequest("", Method.Post); // Cancel is POST, not DELETE
+            var request = new RestRequest("", Method.Post);
 
             request.AddHeader("Authorization", $"Bearer {_token}");
             request.AddHeader("Content-Type", "application/json");
@@ -170,10 +146,11 @@ namespace EventFinder.Controllers
             var response = await client.ExecuteAsync(request);
 
             if (response.IsSuccessful)
-                return Ok("Event cancelled successfully.");
+                return Ok(new { message = "Event cancelled successfully." });
 
             return StatusCode((int)response.StatusCode, response.ErrorMessage ?? response.Content);
         }
+
 
     }
 
