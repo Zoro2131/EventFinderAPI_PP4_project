@@ -101,6 +101,7 @@ namespace EventFinder.Controllers
 
 
 
+
         // ✅ PUT (update existing event)
         [HttpPut("events/{eventId}")]
         public async Task<ActionResult> UpdateEvent(string eventId, [FromBody] EventWrite updatedEvent)
@@ -111,15 +112,26 @@ namespace EventFinder.Controllers
             request.AddHeader("Authorization", $"Bearer {_token}");
             request.AddHeader("Content-Type", "application/json");
 
+            // Ensure UTC datetime is in Eventbrite's format (no milliseconds)
             var payload = new
             {
                 @event = new
                 {
                     name = new { html = updatedEvent.Name.Html },
                     description = new { html = updatedEvent.Description.Html },
-                    start = new { timezone = updatedEvent.Start.Timezone, utc = updatedEvent.Start.Utc },
-                    end = new { timezone = updatedEvent.End.Timezone, utc = updatedEvent.End.Utc },
-                    currency = updatedEvent.Currency
+                    start = new
+                    {
+                        timezone = updatedEvent.Start.Timezone,
+                        utc = DateTime.SpecifyKind(updatedEvent.Start.Utc, DateTimeKind.Utc)
+                              .ToString("yyyy-MM-ddTHH:mm:ssZ")
+                    },
+                    end = new
+                    {
+                        timezone = updatedEvent.End.Timezone,
+                        utc = DateTime.SpecifyKind(updatedEvent.End.Utc, DateTimeKind.Utc)
+                              .ToString("yyyy-MM-ddTHH:mm:ssZ")
+                    },
+                    currency = updatedEvent.Currency.ToUpper()
                 }
             };
 
@@ -132,6 +144,7 @@ namespace EventFinder.Controllers
 
             return StatusCode((int)response.StatusCode, response.ErrorMessage ?? response.Content);
         }
+
 
         // ✅ DELETE (cancel event)
         [HttpDelete("events/{eventId}")]
