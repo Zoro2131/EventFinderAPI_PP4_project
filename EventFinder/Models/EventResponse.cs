@@ -48,7 +48,7 @@ namespace EventFinder.Models
     {
         public string Timezone { get; set; }
         public string Utc { get; set; }
-        public string Local { get; set; }
+        public string? Local { get; set; }
     }
 
 
