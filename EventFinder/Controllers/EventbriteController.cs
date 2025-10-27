@@ -21,7 +21,7 @@ namespace EventFinder.Controllers
         [HttpGet("events/myorg")]
         public async Task<ActionResult> GetMyOrgEvents()
         {
-            var client = new RestClient($"https://www.eventbriteapi.com/v3/organizations/{_orgId}/events/");
+            var client = new RestClient($"https://www.eventbriteapi.com/v3/organizations/{_orgId}/events/?page_size=100");
             var request = new RestRequest("", Method.Get);
 
             request.AddHeader("Authorization", $"Bearer {_token}");
