@@ -14,8 +14,8 @@ namespace EventFinder.Controllers
     {
     
 
-        private readonly string _token = "SXWTVZ6D3B6FCUBLBEMP";
-        private readonly string _orgId = "2915903592071"; //my organization ID
+        private readonly string _token = ;
+        private readonly string _orgId = ;//my organization ID
 
         // ✅ GET events (search)
         [HttpGet("events/myorg")]
